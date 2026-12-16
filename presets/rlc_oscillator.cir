@@ -1,0 +1,14 @@
+* Underdamped RLC Oscillator
+V1 in 0 PULSE(0 5 0.2m 1u 1u 10m 20m)
+R1 in n1 10
+L1 n1 out 10m
+C1 out 0 1u
+.tran 10u 8m
+.control
+set wr_vecnames
+set wr_singlescale
+run
+wrdata sim_out.txt v(in) v(out)
+quit
+.endc
+.end

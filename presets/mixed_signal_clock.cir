@@ -1,0 +1,15 @@
+* Mixed-Signal Analog + FPGA Clock Demo
+Vsin sig_in 0 SIN(2.5 2.0 500)
+R1 sig_in analog_out 1k
+C1 analog_out 0 0.22u
+Vclk clk 0 PULSE(0 3.3 0 10n 10n 0.5m 1m)
+Ven fpga_en 0 PULSE(0 3.3 0.25m 10n 10n 1m 2m)
+.tran 10u 6m
+.control
+set wr_vecnames
+set wr_singlescale
+run
+wrdata sim_out.txt v(sig_in) v(analog_out) v(clk) v(fpga_en)
+quit
+.endc
+.end

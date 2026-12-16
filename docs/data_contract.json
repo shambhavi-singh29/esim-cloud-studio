@@ -1,0 +1,40 @@
+{
+  "simulation_id": "sim_001",
+  "preset_name": "RC Low-Pass Filter",
+  "status": "success",
+  "execution_time_ms": 42.5,
+  "sample_count": 5000,
+  "downsampled_count": 1000,
+  "time_axis": [0.0, 0.001, 0.002],
+  "analog_signals": {
+    "v(out)": {
+      "values": [0.0, 3.16, 4.32],
+      "metrics": {
+        "min": 0.0,
+        "max": 4.98,
+        "vpp": 4.98,
+        "rise_time_s": 0.0022,
+        "settling_time_s": 0.0041,
+        "dominant_freq_hz": 100.0
+      },
+      "fft": {
+        "frequencies": [0.0, 100.0, 200.0],
+        "magnitudes": [2.5, 1.8, 0.3]
+      }
+    }
+  },
+  "digital_signals": {
+    "v(clk)": {
+      "values": [0, 1, 0],
+      "metrics": {
+        "frequency_hz": 500.0,
+        "duty_cycle_pct": 50.0,
+        "transitions": 12
+      }
+    }
+  },
+  "logs": {
+    "stdout": "Simulation completed cleanly.",
+    "stderr": ""
+  }
+}
