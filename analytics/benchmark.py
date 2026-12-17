@@ -18,10 +18,8 @@ def python_loop_metrics(time_list: List[float], volt_list: List[float]) -> Dict[
     v_min = volt_list[0]
     v_max = volt_list[0]
     for v in volt_list:
-        if v < v_min:
-            v_min = v
-        if v > v_max:
-            v_max = v
+        v_min = min(v_min, v)
+        v_max = max(v_max, v)
 
     vpp = v_max - v_min
     v10 = v_min + 0.1 * vpp
@@ -54,7 +52,11 @@ def run_benchmarks() -> List[Dict[str, Any]]:
     sizes = [10_000, 100_000, 500_000]
     results: List[Dict[str, Any]] = []
 
-    print(f"{'Samples':>10} | {'Python Loop (ms)':>16} | {'NumPy Vec (ms)':>14} | {'Speedup':>9} | {'LTTB->1k (ms)':>13}")
+    header = (
+        f"{'Samples':>10} | {'Python Loop (ms)':>16} | "
+        f"{'NumPy Vec (ms)':>14} | {'Speedup':>9} | {'LTTB->1k (ms)':>13}"
+    )
+    print(header)
     print("-" * 74)
 
     for size in sizes:

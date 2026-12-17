@@ -1,0 +1,18 @@
+[MAIN]
+init-hook=import sys; sys.path.extend([".", "analytics"])
+
+[FORMAT]
+max-line-length=120
+
+[BASIC]
+good-names=i,j,k,n,v,x,y,df,dt,v0,v1,t0,t1,t2,px,py,vpp,t10,t90,v10,v90,idx
+
+[DESIGN]
+max-locals=25
+max-branches=18
+max-statements=65
+max-args=7
+max-positional-arguments=7
+
+[MESSAGES CONTROL]
+disable=duplicate-code
