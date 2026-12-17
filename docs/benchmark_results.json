@@ -1,0 +1,23 @@
+[
+  {
+    "samples": 10000,
+    "python_loop_ms": 0.712,
+    "numpy_vectorized_ms": 0.239,
+    "speedup_factor": 2.98,
+    "lttb_downsample_ms": 18.722
+  },
+  {
+    "samples": 100000,
+    "python_loop_ms": 6.948,
+    "numpy_vectorized_ms": 0.47,
+    "speedup_factor": 14.8,
+    "lttb_downsample_ms": 18.927
+  },
+  {
+    "samples": 500000,
+    "python_loop_ms": 34.246,
+    "numpy_vectorized_ms": 2.636,
+    "speedup_factor": 12.99,
+    "lttb_downsample_ms": 23.076
+  }
+]
