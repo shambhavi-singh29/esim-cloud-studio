@@ -65,6 +65,34 @@ flowchart LR
     B -->|Structured JSON| A
 ```
 
+### Request Flow (Simulation Sequence)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as React + Plotly.js UI
+    participant API as Express 5 API
+    participant Run as sim_runner.py
+    participant Sim as Headless Ngspice
+    participant Eng as signal_engine.py
+
+    User->>UI: Edit netlist or upload file (max 5 MB)
+    UI->>API: POST /api/simulate
+    API->>Run: Spawn via child_process
+    alt Netlist Mode
+        Run->>Sim: Batch run in isolated temp dir
+        Sim-->>Run: ASCII / wrdata output
+    else Raw Log Mode
+        Note over Run: Read uploaded .txt, .dat, or .csv directly
+    end
+    Run->>Eng: Raw vectors + LTTB cap
+    Eng-->>Run: Vpp, rise time, rfft spectrum, LTTB traces
+    Run-->>API: JSON (docs/data_contract.json)
+    API-->>UI: 200 OK structured payload
+    UI-->>User: Render Analog, Digital/FPGA, FFT & KPI cards
+```
+
 | Layer | Technology | Responsibility |
 | :--- | :--- | :--- |
 | **Frontend** | React, Vite 7, Plotly.js | Netlist editor, circuit presets, Analog / Digital / FFT views, KPI cards, live Benchmarks modal |
